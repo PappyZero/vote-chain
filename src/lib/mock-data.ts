@@ -6,8 +6,9 @@ export interface Election {
   startTime: string;
   endTime: string;
   electionType: 'UniVote' | 'Vote-E-9ja';
-  status: 'Ongoing' | 'Concluded';
+  status: 'Ongoing' | 'Concluded' | 'Pending Approval';
   turnout: number;
+  createdBy: string;
 }
 
 export interface Candidate {
@@ -66,6 +67,7 @@ const elections: Election[] = [
     electionType: 'Vote-E-9ja',
     status: 'Ongoing',
     turnout: 65,
+    createdBy: 'admin-nat',
   },
   {
     id: 'uni-student-union-2024',
@@ -76,6 +78,7 @@ const elections: Election[] = [
     electionType: 'UniVote',
     status: 'Ongoing',
     turnout: 82,
+    createdBy: 'admin-uni',
   },
   {
     id: 'gubernatorial-federal-2023',
@@ -86,6 +89,29 @@ const elections: Election[] = [
     electionType: 'Vote-E-9ja',
     status: 'Concluded',
     turnout: 55,
+    createdBy: 'admin-nat',
+  },
+  {
+    id: 'national-senate-2024',
+    name: 'Kogi Central Senatorial Election',
+    description: 'A senatorial election pending approval.',
+    startTime: new Date('2024-12-01T09:00:00Z').toISOString(),
+    endTime: new Date('2024-12-05T18:00:00Z').toISOString(),
+    electionType: 'Vote-E-9ja',
+    status: 'Pending Approval',
+    turnout: 0,
+    createdBy: 'sub-admin-nat',
+  },
+  {
+    id: 'uni-src-2024',
+    name: 'SRC Representatives - Faculty of Science',
+    description: 'Election for student representatives in the Faculty of Science.',
+    startTime: new Date('2024-11-01T09:00:00Z').toISOString(),
+    endTime: new Date('2024-11-02T17:00:00Z').toISOString(),
+    electionType: 'UniVote',
+    status: 'Pending Approval',
+    turnout: 0,
+    createdBy: 'sub-admin-uni',
   },
 ];
 
@@ -171,6 +197,13 @@ const users: User[] = [
     type: 'national',
     name: 'National Officer',
   },
+  {
+    id: 'sub-admin-nat',
+    otp: 'subadmin',
+    role: ['sub-admin'],
+    type: 'national',
+    name: 'National Sub-Admin',
+  },
   // University Users
   {
     id: 'FUT/24/12345',
@@ -192,6 +225,13 @@ const users: User[] = [
     role: ['officer'],
     type: 'university',
     name: 'University Officer',
+  },
+  {
+    id: 'sub-admin-uni',
+    otp: 'subadmin',
+    role: ['sub-admin'],
+    type: 'university',
+    name: 'University Sub-Admin',
   },
 ];
 
@@ -368,10 +408,15 @@ const mockAdminActivities: AdminActivity[] = [
 ];
 
 // Simulate a network request
-export const getElections = (): Promise<Election[]> => {
+export const getElections = (userType: LoginType): Promise<Election[]> => {
   return new Promise((resolve) => {
     setTimeout(() => {
-      resolve(elections);
+      const filteredElections = elections.filter((e) => {
+        if (userType === 'university') return e.electionType === 'UniVote';
+        if (userType === 'national') return e.electionType === 'Vote-E-9ja';
+        return false;
+      });
+      resolve(filteredElections);
     }, 500);
   });
 };

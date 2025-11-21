@@ -1,15 +1,22 @@
-'use client';
+export interface Election {
+  id: string;
+  name: string;
+  description: string;
+  startTime: string;
+  endTime: string;
+  electionType: 'UniVote' | 'Vote-E-9ja';
+  status: 'Ongoing' | 'Concluded';
+  turnout: number;
+}
 
-import {
-  collection,
-  doc,
-  writeBatch,
-  getDocs,
-  Firestore,
-} from 'firebase/firestore';
+export interface Candidate {
+  id: string;
+  electionId: string;
+  name: string;
+  party: string;
+}
 
-// Mock Data
-const elections = [
+const elections: Election[] = [
   {
     id: 'national-presidential-2024',
     name: 'National Presidential Election 2024',
@@ -42,7 +49,7 @@ const elections = [
   },
 ];
 
-const candidates = [
+const candidates: Candidate[] = [
   // National Presidential Election 2024
   {
     id: 'candidate-1',
@@ -89,40 +96,19 @@ const candidates = [
   },
 ];
 
-export async function seedDatabase(db: Firestore) {
-  const electionsCollection = collection(db, 'elections');
-  const electionsSnapshot = await getDocs(electionsCollection);
+// Simulate a network request
+export const getElections = (): Promise<Election[]> => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(elections);
+    }, 500);
+  });
+};
 
-  if (electionsSnapshot.empty) {
-    console.log('No elections found, seeding database...');
-    const batch = writeBatch(db);
-
-    elections.forEach((election) => {
-      const electionRef = doc(db, 'elections', election.id);
-      batch.set(electionRef, election);
-
-      const electionCandidates = candidates.filter(
-        (c) => c.electionId === election.id
-      );
-      electionCandidates.forEach((candidate) => {
-        const candidateRef = doc(
-          db,
-          'elections',
-          election.id,
-          'candidates',
-          candidate.id
-        );
-        batch.set(candidateRef, candidate);
-      });
-    });
-
-    try {
-      await batch.commit();
-      console.log('Database seeded successfully!');
-    } catch (error) {
-      console.error('Error seeding database:', error);
-    }
-  } else {
-    console.log('Database already contains data, skipping seed.');
-  }
-}
+export const getCandidates = (electionId: string): Promise<Candidate[]> => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(candidates.filter((c) => c.electionId === electionId));
+    }, 500);
+  });
+};

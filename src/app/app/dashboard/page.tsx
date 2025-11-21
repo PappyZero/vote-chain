@@ -13,28 +13,28 @@ import { ElectionCharts } from '@/components/dashboard/election-charts';
 import { Progress } from '@/components/ui/progress';
 import { Vote, Loader2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection } from 'firebase/firestore';
-
-interface Election {
-  id: string;
-  name: string;
-  electionType: string;
-  status: string;
-  turnout: number;
-}
+import { useEffect, useState } from 'react';
+import { getElections, type Election } from '@/lib/mock-data';
 
 export default function DashboardPage() {
-  const firestore = useFirestore();
-  const electionsQuery = useMemoFirebase(
-    () => (firestore ? collection(firestore, 'elections') : null),
-    [firestore]
-  );
-  const {
-    data: elections,
-    isLoading,
-    error,
-  } = useCollection<Election>(electionsQuery);
+  const [elections, setElections] = useState<Election[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<Error | null>(null);
+
+  useEffect(() => {
+    const fetchElections = async () => {
+      setIsLoading(true);
+      try {
+        const data = await getElections();
+        setElections(data);
+      } catch (err) {
+        setError(err as Error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchElections();
+  }, []);
 
   return (
     <>

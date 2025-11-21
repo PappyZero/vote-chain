@@ -20,13 +20,8 @@ import {
   Menu,
   ShieldCheck,
   User,
-  Loader2,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { useEffect } from 'react';
-import { useAuth, useFirestore, useUser } from '@/firebase';
-import { seedDatabase } from '@/lib/seed-db';
-import { signOut } from 'firebase/auth';
 
 const navItems = [
   {
@@ -44,44 +39,11 @@ const navItems = [
 export default function AppLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const firestore = useFirestore();
-  const auth = useAuth();
-  const { user, isUserLoading } = useUser();
-
-  useEffect(() => {
-    if (!isUserLoading && !user) {
-      router.push('/');
-    }
-  }, [user, isUserLoading, router]);
-
-  useEffect(() => {
-    if (firestore && user) {
-      // Check a flag to see if we've seeded for this user before
-      const hasSeededKey = `hasSeeded_${user.uid}`;
-      if (!sessionStorage.getItem(hasSeededKey)) {
-        seedDatabase(firestore);
-        sessionStorage.setItem(hasSeededKey, 'true');
-      }
-    }
-  }, [firestore, user]);
 
   const handleLogout = async () => {
-    if (!auth) return;
-    await signOut(auth);
-    // Clear the seeding flag on logout
-    if (user) {
-      sessionStorage.removeItem(`hasSeeded_${user.uid}`);
-    }
+    // In a real app, you'd clear the session/token here
     router.push('/');
   };
-
-  if (isUserLoading || !user) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Loader2 className="h-16 w-16 animate-spin text-primary" />
-      </div>
-    );
-  }
 
   const navLinks = (
     <nav className="grid items-start gap-2 px-2 text-sm font-medium lg:px-4">

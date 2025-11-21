@@ -10,21 +10,38 @@ import {
   TabsList,
   TabsTrigger,
 } from '@/components/ui/tabs';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Loader2 } from 'lucide-react';
 import { useState } from 'react';
+import { useAuth } from '@/firebase';
+import { signInAnonymously } from 'firebase/auth';
+import { useToast } from '@/hooks/use-toast';
 
 export function LoginForm() {
   const router = useRouter();
+  const auth = useAuth();
+  const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
-    // In a real app, you'd handle OTP sending and verification here.
-    // For this demo, we'll just redirect to the dashboard.
-    setTimeout(() => {
-      router.push('/app/dashboard');
-    }, 1000);
+
+    try {
+      await signInAnonymously(auth);
+      // The onAuthStateChanged listener in the provider will handle the redirect.
+      // For this demo, we'll redirect manually after a short delay to simulate.
+      setTimeout(() => {
+        router.push('/app/dashboard');
+      }, 1000);
+    } catch (error) {
+      console.error('Anonymous sign-in failed:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Authentication Failed',
+        description: 'Could not log in. Please try again.',
+      });
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -53,7 +70,11 @@ export function LoginForm() {
             disabled={isLoading}
             className="w-full bg-primary hover:bg-primary/90"
           >
-            {isLoading ? 'Verifying...' : 'Login to National Election'}
+            {isLoading ? (
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            ) : (
+              'Login to National Election'
+            )}
             {!isLoading && <ArrowRight className="ml-2 h-4 w-4" />}
           </Button>
         </form>
@@ -62,7 +83,11 @@ export function LoginForm() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="student-id">Student ID</Label>
-            <Input id="student-id" placeholder="Enter your Student ID" required />
+            <Input
+              id="student-id"
+              placeholder="Enter your Student ID"
+              required
+            />
           </div>
           <div className="space-y-2">
             <Label htmlFor="otp-uni">One-Time Password (OTP)</Label>
@@ -78,7 +103,11 @@ export function LoginForm() {
             disabled={isLoading}
             className="w-full bg-primary hover:bg-primary/90"
           >
-            {isLoading ? 'Verifying...' : 'Login to University Election'}
+            {isLoading ? (
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            ) : (
+              'Login to University Election'
+            )}
             {!isLoading && <ArrowRight className="ml-2 h-4 w-4" />}
           </Button>
         </form>

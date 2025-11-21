@@ -57,6 +57,17 @@ export interface AdminActivity {
   type: LoginType;
 }
 
+export interface AuditLog {
+  id: string;
+  action: string;
+  actor: string;
+  timestamp: string;
+  details: string;
+  type: LoginType;
+  icon: string;
+}
+
+
 const elections: Election[] = [
   {
     id: 'national-presidential-2024',
@@ -407,6 +418,65 @@ const mockAdminActivities: AdminActivity[] = [
   },
 ];
 
+const mockAuditLogs: AuditLog[] = [
+  // National Logs
+  {
+    id: 'nat-log-1',
+    action: 'User Login',
+    actor: 'admin-nat',
+    timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    details: 'Admin logged in from IP 192.168.1.1',
+    type: 'national',
+    icon: 'User',
+  },
+  {
+    id: 'nat-log-2',
+    action: 'Election Approved',
+    actor: 'admin-nat',
+    timestamp: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(),
+    details: 'Election "National Presidential Election 2024" was approved.',
+    type: 'national',
+    icon: 'ShieldCheck',
+  },
+  {
+    id: 'nat-log-3',
+    action: 'Settings Changed',
+    actor: 'admin-nat',
+    timestamp: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+    details: 'Changed blockchain endpoint to new_l2_node.',
+    type: 'national',
+    icon: 'Settings',
+  },
+  // University Logs
+  {
+    id: 'uni-log-1',
+    action: 'User Login',
+    actor: 'officer-uni',
+    timestamp: new Date(Date.now() - 10 * 60 * 1000).toISOString(),
+    details: 'Officer logged in from IP 10.0.0.5',
+    type: 'university',
+    icon: 'User',
+  },
+  {
+    id: 'uni-log-2',
+    action: 'Kiosk Activated',
+    actor: 'officer-uni',
+    timestamp: new Date(Date.now() - 15 * 60 * 1000).toISOString(),
+    details: 'Kiosk KIOSK-ENG-01 was activated for voting.',
+    type: 'university',
+    icon: 'Monitor',
+  },
+  {
+    id: 'uni-log-3',
+    action: 'Election Created',
+    actor: 'sub-admin-uni',
+    timestamp: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    details: 'Election "SRC Representatives - Faculty of Science" created and pending approval.',
+    type: 'university',
+    icon: 'PlusCircle',
+  },
+];
+
 // Simulate a network request
 export const getElections = (userType: LoginType): Promise<Election[]> => {
   return new Promise((resolve) => {
@@ -467,6 +537,14 @@ export const getUsers = (type: LoginType): Promise<User[]> => {
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve(users.filter((u) => u.type === type));
+    }, 500);
+  });
+};
+
+export const getAuditLogs = (type: LoginType): Promise<AuditLog[]> => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(mockAuditLogs.filter((log) => log.type === type));
     }, 500);
   });
 };

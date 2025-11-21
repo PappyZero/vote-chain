@@ -19,14 +19,14 @@ const nationalChartData = [
 ];
 
 const universityChartData = [
-  { party: 'Pacesetters', votes: 0, fill: 'var(--color-pacesetters)' },
-  { party: 'Vanguard', votes: 0, fill: 'var(--color-vanguard)' },
+  { party: 'Comp. Sci', votes: 0, fill: 'var(--color-compsci)' },
+  { party: 'Law', votes: 0, fill: 'var(--color-law)' },
   {
-    party: 'Reformers',
+    party: 'Medicine',
     votes: 0,
-    fill: 'var(--color-reformers)',
+    fill: 'var(--color-medicine)',
   },
-  { party: 'Unify', votes: 0, fill: 'var(--color-unify)' },
+  { party: 'Economics', votes: 0, fill: 'var(--color-economics)' },
 ];
 
 const chartConfig = {
@@ -39,13 +39,13 @@ const chartConfig = {
   lp: { label: 'LP', color: 'hsl(var(--chart-3))' },
   nnpp: { label: 'NNPP', color: 'hsl(var(--chart-4))' },
   // University
-  pacesetters: { label: 'Team Pacesetters', color: 'hsl(var(--chart-1))' },
-  vanguard: { label: 'Team Vanguard', color: 'hsl(var(--chart-2))' },
-  reformers: {
-    label: 'Team Reformers',
+  compsci: { label: 'Computer Science', color: 'hsl(var(--chart-1))' },
+  law: { label: 'Law', color: 'hsl(var(--chart-2))' },
+  medicine: {
+    label: 'Medicine',
     color: 'hsl(var(--chart-3))',
   },
-  unify: { label: 'Team Unify', color: 'hsl(var(--chart-4))' },
+  economics: { label: 'Economics', color: 'hsl(var(--chart-4))' },
 };
 
 interface ElectionChartsProps {

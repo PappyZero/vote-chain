@@ -157,25 +157,25 @@ const candidates: Candidate[] = [
     id: 'candidate-6',
     electionId: 'oau-sug-presidential-2024',
     name: 'Adebayo David',
-    party: 'Team Pacesetters',
+    party: 'Computer Science',
   },
   {
     id: 'candidate-7',
     electionId: 'oau-sug-presidential-2024',
     name: 'Okafor Chiamaka',
-    party: 'Team Vanguard',
+    party: 'Law',
   },
   {
     id: 'candidate-8',
     electionId: 'oau-sug-presidential-2024',
     name: 'Lawal Idris',
-    party: 'Team Reformers',
+    party: 'Medicine',
   },
   {
     id: 'candidate-9',
     electionId: 'oau-sug-presidential-2024',
     name: 'Okonkwo Grace',
-    party: 'Team Unify',
+    party: 'Economics',
   },
 ];
 
@@ -211,7 +211,7 @@ const users: User[] = [
   },
   // University Users
   {
-    id: 'TEC/20/12345',
+    id: 'VUG/SEN/21/5428',
     otp: '5678',
     role: ['voter'],
     type: 'university',

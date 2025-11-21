@@ -15,6 +15,8 @@ import {
   PlusCircle,
   BarChart,
   UserCheck,
+  Building,
+  Landmark,
 } from 'lucide-react';
 import type { User as AuthUser } from '@/lib/mock-data';
 import { useState, useEffect } from 'react';
@@ -40,7 +42,7 @@ export default function AdminDashboardPage() {
 
   const isAdminForInstitution = user?.type === 'university';
 
-  const stats = [
+  const nationalStats = [
     {
       title: 'Total Elections',
       value: '12',
@@ -49,7 +51,34 @@ export default function AdminDashboardPage() {
     },
     {
       title: 'Total Voters',
-      value: isAdminForInstitution ? '8,492' : '85,302,122',
+      value: '85,302,122',
+      icon: Users,
+      color: 'text-green-600',
+    },
+    {
+      title: 'Active Kiosks',
+      value: '2,104',
+      icon: UserCheck,
+      color: 'text-yellow-600',
+    },
+    {
+      title: 'Total Votes Cast',
+      value: '45,102,833',
+      icon: Vote,
+      color: 'text-blue-600',
+    },
+  ];
+
+  const institutionStats = [
+    {
+      title: 'Total Elections',
+      value: '5',
+      icon: ShieldCheck,
+      color: 'text-primary',
+    },
+    {
+      title: 'Student Voters',
+      value: '8,492',
       icon: Users,
       color: 'text-green-600',
     },
@@ -61,6 +90,47 @@ export default function AdminDashboardPage() {
     },
     { title: 'Total Votes Cast', value: '4,102', icon: Vote, color: 'text-blue-600' },
   ];
+
+  const nationalActivities = [
+    {
+      icon: BarChart,
+      text: '"National Presidential Election 2024" was created.',
+      by: 'by admin-nat - 2 hours ago',
+    },
+    {
+      icon: Users,
+      text: 'New election officer "officer-nat-lagos" was registered.',
+      by: 'by admin-nat - 6 hours ago',
+    },
+    {
+      icon: Vote,
+      text: 'Voting concluded for "Gubernatorial Election - Federal State".',
+      by: 'System - 3 days ago',
+    },
+  ];
+
+  const institutionActivities = [
+    {
+      icon: BarChart,
+      text: '"Faculty of Engineering Dean Election" was created.',
+      by: 'by admin-uni - 5 minutes ago',
+    },
+    {
+      icon: Users,
+      text: 'New sub-admin "officer-uni-compsci" was added.',
+      by: 'by admin-uni - 1 day ago',
+    },
+    {
+      icon: Vote,
+      text: 'Voting started for "SUG Presidential Election 2024".',
+      by: 'System - 2 days ago',
+    },
+  ];
+
+  const stats = isAdminForInstitution ? institutionStats : nationalStats;
+  const activities = isAdminForInstitution
+    ? institutionActivities
+    : nationalActivities;
 
   return (
     <div className="flex w-full flex-col">
@@ -101,39 +171,17 @@ export default function AdminDashboardPage() {
           </CardHeader>
           <CardContent>
             <ul className="space-y-4">
-              <li className="flex items-center">
-                <BarChart className="mr-3 h-5 w-5 text-gray-400" />
-                <div>
-                  <p className="text-sm font-medium">
-                    "National Presidential Election 2024" was created.
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    by admin-nat - 2 hours ago
-                  </p>
-                </div>
-              </li>
-              <li className="flex items-center">
-                <Users className="mr-3 h-5 w-5 text-gray-400" />
-                <div>
-                  <p className="text-sm font-medium">
-                    New sub-admin "officer-uni" was added.
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    by admin-uni - 1 day ago
-                  </p>
-                </div>
-              </li>
-              <li className="flex items-center">
-                <Vote className="mr-3 h-5 w-5 text-gray-400" />
-                <div>
-                  <p className="text-sm font-medium">
-                    Voting concluded for "Gubernatorial Election - Federal State".
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    System - 3 days ago
-                  </p>
-                </div>
-              </li>
+              {activities.map((activity, index) => (
+                <li key={index} className="flex items-center">
+                  <activity.icon className="mr-3 h-5 w-5 text-gray-400" />
+                  <div>
+                    <p className="text-sm font-medium">{activity.text}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {activity.by}
+                    </p>
+                  </div>
+                </li>
+              ))}
             </ul>
           </CardContent>
         </Card>

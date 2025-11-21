@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { ArrowRight, Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { authenticateUser } from '@/lib/mock-data';
 
 export function UniversityLoginForm() {
   const router = useRouter();
@@ -16,33 +17,54 @@ export function UniversityLoginForm() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
+    const formData = new FormData(e.currentTarget);
+    const studentId = formData.get('student-id') as string;
+    const otp = formData.get('otp-uni') as string;
 
-    // Simulate API call
-    setTimeout(() => {
-      try {
-        // In a real app, you'd handle authentication here.
+    try {
+      const user = await authenticateUser(studentId, otp, 'university');
+      if (user) {
+        // In a real app, you'd manage session state here
         router.push('/app/dashboard');
-      } catch (error) {
-        console.error('Login failed:', error);
+      } else {
         toast({
           variant: 'destructive',
           title: 'Authentication Failed',
-          description: 'Could not log in. Please try again.',
+          description: 'Invalid Student ID or OTP. Please try again.',
         });
         setIsLoading(false);
       }
-    }, 1000);
+    } catch (error) {
+      console.error('Login failed:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Authentication Failed',
+        description: 'Could not log in. Please try again.',
+      });
+      setIsLoading(false);
+    }
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 pt-4">
       <div className="space-y-2">
         <Label htmlFor="student-id">Student ID</Label>
-        <Input id="student-id" placeholder="Enter your Student ID" />
+        <Input
+          id="student-id"
+          name="student-id"
+          placeholder="Enter your Student ID"
+          required
+        />
       </div>
       <div className="space-y-2">
         <Label htmlFor="otp-uni">One-Time Password (OTP)</Label>
-        <Input id="otp-uni" type="text" placeholder="Enter your OTP" />
+        <Input
+          id="otp-uni"
+          name="otp-uni"
+          type="password"
+          placeholder="Enter your OTP"
+          required
+        />
       </div>
       <Button
         type="submit"

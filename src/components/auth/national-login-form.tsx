@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { ArrowRight, Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { authenticateUser } from '@/lib/mock-data';
 
 export function NationalLoginForm() {
   const router = useRouter();
@@ -16,36 +17,49 @@ export function NationalLoginForm() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
+    const formData = new FormData(e.currentTarget);
+    const pvc = formData.get('pvc') as string;
+    const otp = formData.get('otp-national') as string;
 
-    // Simulate API call
-    setTimeout(() => {
-      try {
-        // In a real app, you'd handle authentication here.
+    try {
+      const user = await authenticateUser(pvc, otp, 'national');
+
+      if (user) {
+        // In a real app, you'd manage session state here
         router.push('/app/dashboard');
-      } catch (error) {
-        console.error('Login failed:', error);
+      } else {
         toast({
           variant: 'destructive',
           title: 'Authentication Failed',
-          description: 'Could not log in. Please try again.',
+          description: 'Invalid PVC Number or OTP. Please try again.',
         });
         setIsLoading(false);
       }
-    }, 1000);
+    } catch (error) {
+      console.error('Login failed:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Authentication Failed',
+        description: 'Could not log in. Please try again.',
+      });
+      setIsLoading(false);
+    }
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 pt-4">
       <div className="space-y-2">
         <Label htmlFor="pvc">PVC Number</Label>
-        <Input id="pvc" placeholder="Enter your PVC Number" />
+        <Input id="pvc" name="pvc" placeholder="Enter your PVC Number" required />
       </div>
       <div className="space-y-2">
         <Label htmlFor="otp-national">One-Time Password (OTP)</Label>
         <Input
           id="otp-national"
-          type="text"
+          name="otp-national"
+          type="password"
           placeholder="Enter your OTP"
+          required
         />
       </div>
       <Button

@@ -16,6 +16,17 @@ export interface Candidate {
   party: string;
 }
 
+export type UserRole = 'voter' | 'officer' | 'admin' | 'sub-admin';
+export type LoginType = 'national' | 'university';
+
+export interface User {
+  id: string; // PVC for national, StudentID for university
+  otp: string; // Simulated OTP/password
+  role: UserRole;
+  type: LoginType;
+  name: string;
+}
+
 const elections: Election[] = [
   {
     id: 'national-presidential-2024',
@@ -96,6 +107,53 @@ const candidates: Candidate[] = [
   },
 ];
 
+const users: User[] = [
+  // National Users
+  {
+    id: '123456789',
+    otp: '1234',
+    role: 'voter',
+    type: 'national',
+    name: 'National Voter',
+  },
+  {
+    id: 'admin-nat',
+    otp: 'admin',
+    role: 'admin',
+    type: 'national',
+    name: 'National Admin',
+  },
+  {
+    id: 'officer-nat',
+    otp: 'officer',
+    role: 'officer',
+    type: 'national',
+    name: 'National Officer',
+  },
+  // University Users
+  {
+    id: 'FUT/24/12345',
+    otp: '5678',
+    role: 'voter',
+    type: 'university',
+    name: 'University Student',
+  },
+  {
+    id: 'admin-uni',
+    otp: 'admin',
+    role: 'admin',
+    type: 'university',
+    name: 'University Admin',
+  },
+  {
+    id: 'officer-uni',
+    otp: 'officer',
+    role: 'officer',
+    type: 'university',
+    name: 'University Officer',
+  },
+];
+
 // Simulate a network request
 export const getElections = (): Promise<Election[]> => {
   return new Promise((resolve) => {
@@ -110,5 +168,20 @@ export const getCandidates = (electionId: string): Promise<Candidate[]> => {
     setTimeout(() => {
       resolve(candidates.filter((c) => c.electionId === electionId));
     }, 500);
+  });
+};
+
+export const authenticateUser = (
+  id: string,
+  otp: string,
+  type: LoginType
+): Promise<User | null> => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const user = users.find(
+        (u) => u.id === id && u.otp === otp && u.type === type
+      );
+      resolve(user || null);
+    }, 1000);
   });
 };

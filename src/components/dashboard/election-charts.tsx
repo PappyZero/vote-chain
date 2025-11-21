@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -20,10 +19,14 @@ const nationalChartData = [
 ];
 
 const universityChartData = [
-    { party: 'InnovateU', votes: 0, fill: 'var(--color-innovateu)' },
-    { party: 'StudentFirst', votes: 0, fill: 'var(--color-studentfirst)' },
-    { party: 'Progressive Alliance', votes: 0, fill: 'var(--color-progressive)' },
-    { party: 'United Scholars', votes: 0, fill: 'var(--color-scholars)' },
+  { party: 'InnovateU', votes: 0, fill: 'var(--color-innovateu)' },
+  { party: 'StudentFirst', votes: 0, fill: 'var(--color-studentfirst)' },
+  {
+    party: 'Progressive Alliance',
+    votes: 0,
+    fill: 'var(--color-progressive)',
+  },
+  { party: 'United Scholars', votes: 0, fill: 'var(--color-scholars)' },
 ];
 
 const chartConfig = {
@@ -39,7 +42,10 @@ const chartConfig = {
   // University
   innovateu: { label: 'InnovateU', color: 'hsl(var(--chart-1))' },
   studentfirst: { label: 'StudentFirst', color: 'hsl(var(--chart-2))' },
-  progressive: { label: 'Progressive Alliance', color: 'hsl(var(--chart-3))' },
+  progressive: {
+    label: 'Progressive Alliance',
+    color: 'hsl(var(--chart-3))',
+  },
   scholars: { label: 'United Scholars', color: 'hsl(var(--chart-4))' },
 };
 
@@ -82,9 +88,11 @@ export function ElectionCharts({ electionType }: ElectionChartsProps) {
     };
   }, []);
 
-   // This effect updates the chart data when the electionType prop changes.
-   useEffect(() => {
-    setChartData(electionType === 'university' ? universityChartData : nationalChartData);
+  // This effect updates the chart data when the electionType prop changes.
+  useEffect(() => {
+    setChartData(
+      electionType === 'university' ? universityChartData : nationalChartData
+    );
   }, [electionType]);
 
   if (isLoading) {
@@ -96,10 +104,7 @@ export function ElectionCharts({ electionType }: ElectionChartsProps) {
   }
 
   return (
-    <ChartContainer
-      config={chartConfig}
-      className="min-h-[250px] w-full"
-    >
+    <ChartContainer config={chartConfig} className="min-h-[250px] w-full">
       <BarChart data={chartData} accessibilityLayer>
         <CartesianGrid vertical={false} />
         <XAxis
@@ -109,6 +114,10 @@ export function ElectionCharts({ electionType }: ElectionChartsProps) {
           axisLine={false}
           stroke="hsl(var(--foreground))"
           interval={0}
+          angle={-45}
+          textAnchor="end"
+          height={60}
+          tick={{ fontSize: 12 }}
         />
         <YAxis stroke="hsl(var(--foreground))" />
         <ChartTooltip

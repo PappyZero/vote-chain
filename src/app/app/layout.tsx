@@ -129,19 +129,24 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     <nav className="grid items-start gap-2 px-2 text-sm font-medium lg:px-4">
       {navItems.map(({ href, icon: Icon, label }) => {
         const isActive = pathname.startsWith(href);
-        const activeClass =
-          user?.type === 'national'
-            ? 'bg-accent-light text-accent-foreground'
-            : 'bg-primary text-primary-foreground';
+        const isNational = user?.type === 'national';
+        const activeClass = isNational
+          ? 'bg-accent-light text-accent-foreground'
+          : 'bg-primary text-primary-foreground';
+        
+        const hoverClass = isNational
+          ? 'hover:bg-accent hover:text-accent-foreground'
+          : 'hover:text-primary';
+
         return (
           <Link
             key={href}
             href={href}
             className={cn(
-              'flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary',
+              'flex items-center gap-3 rounded-lg px-3 py-2 transition-all',
               isActive
                 ? activeClass
-                : 'text-muted-foreground'
+                : `text-muted-foreground ${hoverClass}`
             )}
           >
             <Icon className="h-4 w-4" />
@@ -203,10 +208,13 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 </Link>
                 {navItems.map(({ href, icon: Icon, label }) => {
                   const isActive = pathname.startsWith(href);
-                  const activeClass =
-                    user?.type === 'national'
-                      ? 'bg-accent-light text-accent-foreground'
-                      : 'bg-primary text-primary-foreground';
+                  const isNational = user?.type === 'national';
+                   const activeClass = isNational
+                    ? 'bg-accent-light text-accent-foreground'
+                    : 'bg-primary text-primary-foreground';
+                  const hoverClass = isNational
+                    ? 'hover:bg-accent hover:text-accent-foreground'
+                    : 'hover:text-primary';
                   return (
                     <Link
                       key={href}
@@ -215,7 +223,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                         'mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2',
                         isActive
                           ? activeClass
-                          : 'text-muted-foreground hover:text-primary'
+                          : `text-muted-foreground ${hoverClass}`
                       )}
                     >
                       <Icon className="h-5 w-5" />

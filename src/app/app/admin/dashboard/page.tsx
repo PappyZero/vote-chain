@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -28,6 +29,8 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { getStats, getAdminActivities } from '@/lib/mock-data';
 import { ElectionCharts } from '@/components/dashboard/election-charts';
+import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 const iconMap: { [key: string]: React.ElementType } = {
   Users,
@@ -88,10 +91,17 @@ export default function AdminDashboardPage() {
         <h1 className="font-headline text-lg font-semibold md:text-2xl">
           {isAdminForInstitution ? 'Institution' : 'National'} Admin Dashboard
         </h1>
-        <Button>
-          <PlusCircle className="mr-2 h-4 w-4" />
-          Create Election
-        </Button>
+        <Link href="/app/admin/elections/create">
+          <Button
+            className={cn({
+              'bg-green-600 hover:bg-green-700 dark:bg-green-700 dark:hover:bg-green-800':
+                !isAdminForInstitution,
+            })}
+          >
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Create Election
+          </Button>
+        </Link>
       </div>
 
       <Card className="mt-4 shadow-lg">

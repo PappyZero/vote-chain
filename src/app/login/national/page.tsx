@@ -27,10 +27,10 @@ export default function NationalLoginPage() {
         <Card className="mt-8 w-full max-w-md shadow-2xl">
           <CardHeader>
             <CardTitle className="font-headline text-2xl">
-              National Voter Authentication
+              National Portal Authentication
             </CardTitle>
             <CardDescription>
-              Enter your PVC number to proceed.
+              Enter your User ID to proceed.
             </CardDescription>
           </CardHeader>
           <CardContent>

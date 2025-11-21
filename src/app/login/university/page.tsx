@@ -27,10 +27,10 @@ export default function UniversityLoginPage() {
         <Card className="mt-8 w-full max-w-md shadow-2xl">
           <CardHeader>
             <CardTitle className="font-headline text-2xl">
-              University Voter Authentication
+              University Portal Authentication
             </CardTitle>
             <CardDescription>
-              Enter your Student ID to proceed.
+              Enter your User ID to proceed.
             </CardDescription>
           </CardHeader>
           <CardContent>

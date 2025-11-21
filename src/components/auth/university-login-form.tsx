@@ -18,11 +18,11 @@ export function UniversityLoginForm() {
     e.preventDefault();
     setIsLoading(true);
     const formData = new FormData(e.currentTarget);
-    const studentId = formData.get('student-id') as string;
+    const userId = formData.get('user-id') as string;
     const otp = formData.get('otp-uni') as string;
 
     try {
-      const user = await authenticateUser(studentId, otp, 'university');
+      const user = await authenticateUser(userId, otp, 'university');
       if (user) {
         sessionStorage.setItem('votechain-user', JSON.stringify(user));
         if (user.role.includes('admin')) {
@@ -36,7 +36,7 @@ export function UniversityLoginForm() {
         toast({
           variant: 'destructive',
           title: 'Authentication Failed',
-          description: 'Invalid Student ID or OTP. Please try again.',
+          description: 'Invalid User ID or OTP. Please try again.',
         });
         setIsLoading(false);
       }
@@ -54,11 +54,11 @@ export function UniversityLoginForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4 pt-4">
       <div className="space-y-2">
-        <Label htmlFor="student-id">Student ID</Label>
+        <Label htmlFor="user-id">User ID</Label>
         <Input
-          id="student-id"
-          name="student-id"
-          placeholder="Enter your Student ID"
+          id="user-id"
+          name="user-id"
+          placeholder="Enter your User ID"
           required
         />
       </div>
@@ -80,7 +80,7 @@ export function UniversityLoginForm() {
         {isLoading ? (
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
         ) : (
-          'Login to University Election'
+          'Login to University Portal'
         )}
         {!isLoading && <ArrowRight className="ml-2 h-4 w-4" />}
       </Button>

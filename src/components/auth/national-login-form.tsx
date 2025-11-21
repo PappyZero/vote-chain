@@ -18,11 +18,11 @@ export function NationalLoginForm() {
     e.preventDefault();
     setIsLoading(true);
     const formData = new FormData(e.currentTarget);
-    const pvc = formData.get('pvc') as string;
+    const userId = formData.get('user-id') as string;
     const otp = formData.get('otp-national') as string;
 
     try {
-      const user = await authenticateUser(pvc, otp, 'national');
+      const user = await authenticateUser(userId, otp, 'national');
 
       if (user) {
         sessionStorage.setItem('votechain-user', JSON.stringify(user));
@@ -37,7 +37,7 @@ export function NationalLoginForm() {
         toast({
           variant: 'destructive',
           title: 'Authentication Failed',
-          description: 'Invalid PVC Number or OTP. Please try again.',
+          description: 'Invalid User ID or OTP. Please try again.',
         });
         setIsLoading(false);
       }
@@ -55,8 +55,8 @@ export function NationalLoginForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4 pt-4">
       <div className="space-y-2">
-        <Label htmlFor="pvc">PVC Number</Label>
-        <Input id="pvc" name="pvc" placeholder="Enter your PVC Number" required />
+        <Label htmlFor="user-id">User ID</Label>
+        <Input id="user-id" name="user-id" placeholder="Enter your User ID" required />
       </div>
       <div className="space-y-2">
         <Label htmlFor="otp-national">One-Time Password (OTP)</Label>
@@ -76,7 +76,7 @@ export function NationalLoginForm() {
         {isLoading ? (
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
         ) : (
-          'Login to National Election'
+          'Login to National Portal'
         )}
         {!isLoading && <ArrowRight className="ml-2 h-4 w-4" />}
       </Button>

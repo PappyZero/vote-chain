@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -8,8 +9,9 @@ import {
   ChartTooltipContent,
 } from '@/components/ui/chart';
 import { Skeleton } from '../ui/skeleton';
+import type { LoginType } from '@/lib/mock-data';
 
-const initialChartData = [
+const nationalChartData = [
   { party: 'PDC', votes: 0, fill: 'var(--color-pdc)' },
   { party: 'NFP', votes: 0, fill: 'var(--color-nfp)' },
   { party: 'ADP', votes: 0, fill: 'var(--color-adp)' },
@@ -17,34 +19,39 @@ const initialChartData = [
   { party: 'UDP', votes: 0, fill: 'var(--color-udp)' },
 ];
 
+const universityChartData = [
+    { party: 'InnovateU', votes: 0, fill: 'var(--color-innovateu)' },
+    { party: 'StudentFirst', votes: 0, fill: 'var(--color-studentfirst)' },
+    { party: 'Progressive Alliance', votes: 0, fill: 'var(--color-progressive)' },
+    { party: 'United Scholars', votes: 0, fill: 'var(--color-scholars)' },
+];
+
 const chartConfig = {
   votes: {
     label: 'Votes',
   },
-  pdc: {
-    label: 'PDC',
-    color: 'hsl(var(--chart-1))',
-  },
-  nfp: {
-    label: 'NFP',
-    color: 'hsl(var(--chart-2))',
-  },
-  adp: {
-    label: 'ADP',
-    color: 'hsl(var(--chart-3))',
-  },
-  lpp: {
-    label: 'LPP',
-    color: 'hsl(var(--chart-4))',
-  },
-  udp: {
-    label: 'UDP',
-    color: 'hsl(var(--chart-5))',
-  },
+  // National
+  pdc: { label: 'PDC', color: 'hsl(var(--chart-1))' },
+  nfp: { label: 'NFP', color: 'hsl(var(--chart-2))' },
+  adp: { label: 'ADP', color: 'hsl(var(--chart-3))' },
+  lpp: { label: 'LPP', color: 'hsl(var(--chart-4))' },
+  udp: { label: 'UDP', color: 'hsl(var(--chart-5))' },
+  // University
+  innovateu: { label: 'InnovateU', color: 'hsl(var(--chart-1))' },
+  studentfirst: { label: 'StudentFirst', color: 'hsl(var(--chart-2))' },
+  progressive: { label: 'Progressive Alliance', color: 'hsl(var(--chart-3))' },
+  scholars: { label: 'United Scholars', color: 'hsl(var(--chart-4))' },
 };
 
-export function ElectionCharts() {
-  const [chartData, setChartData] = useState(initialChartData);
+interface ElectionChartsProps {
+  electionType: LoginType;
+}
+
+export function ElectionCharts({ electionType }: ElectionChartsProps) {
+  const initialData =
+    electionType === 'university' ? universityChartData : nationalChartData;
+
+  const [chartData, setChartData] = useState(initialData);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -53,7 +60,7 @@ export function ElectionCharts() {
       setChartData((currentData) =>
         currentData.map((item) => ({
           ...item,
-          votes: Math.floor(Math.random() * 5000) + 1000,
+          votes: Math.floor(Math.random() * 2000) + 500,
         }))
       );
       setIsLoading(false);
@@ -64,7 +71,7 @@ export function ElectionCharts() {
       setChartData((currentData) =>
         currentData.map((item) => ({
           ...item,
-          votes: item.votes + Math.floor(Math.random() * 100),
+          votes: item.votes + Math.floor(Math.random() * 50),
         }))
       );
     }, 3000);
@@ -74,6 +81,11 @@ export function ElectionCharts() {
       clearTimeout(timer);
     };
   }, []);
+
+   // This effect updates the chart data when the electionType prop changes.
+   useEffect(() => {
+    setChartData(electionType === 'university' ? universityChartData : nationalChartData);
+  }, [electionType]);
 
   if (isLoading) {
     return (
@@ -96,6 +108,7 @@ export function ElectionCharts() {
           tickMargin={10}
           axisLine={false}
           stroke="hsl(var(--foreground))"
+          interval={0}
         />
         <YAxis stroke="hsl(var(--foreground))" />
         <ChartTooltip

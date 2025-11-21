@@ -1,3 +1,4 @@
+
 export interface Election {
   id: string;
   name: string;
@@ -104,6 +105,18 @@ const candidates: Candidate[] = [
     electionId: 'uni-student-union-2024',
     name: 'Chioma Nwosu',
     party: 'StudentFirst',
+  },
+  {
+    id: 'candidate-8',
+    electionId: 'uni-student-union-2024',
+    name: 'Bayo Akinwunmi',
+    party: 'Progressive Alliance',
+  },
+  {
+    id: 'candidate-9',
+    electionId: 'uni-student-union-2024',
+    name: 'Aisha Lawal',
+    party: 'United Scholars',
   },
 ];
 

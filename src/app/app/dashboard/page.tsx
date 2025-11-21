@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -56,6 +57,11 @@ export default function DashboardPage() {
     }
   }, [router]);
 
+  const electionResultsTitle =
+    user?.type === 'national'
+      ? 'Presidential Election Results'
+      : 'Student Union Election Results';
+
   return (
     <>
       <div className="flex items-center">
@@ -64,24 +70,20 @@ export default function DashboardPage() {
         </h1>
       </div>
       <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
-        {user?.type === 'national' && (
-          <Card className="shadow-lg xl:col-span-2">
-            <CardHeader>
-              <CardTitle className="font-headline">
-                Presidential Election Results
-              </CardTitle>
-              <CardDescription>
-                Real-time tally from the blockchain. Updates automatically.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <ElectionCharts />
-            </CardContent>
-          </Card>
-        )}
-        <Card
-          className={`shadow-lg ${user?.type === 'university' ? 'xl:col-span-3' : ''}`}
-        >
+        <Card className="shadow-lg xl:col-span-2">
+          <CardHeader>
+            <CardTitle className="font-headline">
+              {electionResultsTitle}
+            </CardTitle>
+            <CardDescription>
+              Real-time tally from the blockchain. Updates automatically.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ElectionCharts electionType={user?.type || 'national'} />
+          </CardContent>
+        </Card>
+        <Card className="shadow-lg">
           <CardHeader>
             <CardTitle className="font-headline">Ongoing Elections</CardTitle>
             <CardDescription>

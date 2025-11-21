@@ -57,14 +57,22 @@ export default function OfficerDashboardPage() {
     { id: 'KIOSK-SCI-01', name: 'Faculty of Science Kiosk', status: 'Active' },
     { id: 'KIOSK-LAW-01', name: 'Faculty of Law Kiosk', status: 'Inactive' },
   ];
-
-  const recentActivities = [
+  
+  const nationalActivities = [
     { text: 'New vote cast at PU-01-LAG', time: '2 mins ago' },
-    { text: 'Kiosk KIOSK-ENG-01 session started', time: '5 mins ago' },
     { text: 'PU-03-KAN came online', time: '15 mins ago' },
+    { text: 'Voter authenticated at PU-02-ABJ', time: '22 mins ago' },
   ];
 
+  const institutionActivities = [
+    { text: 'Kiosk KIOSK-ENG-01 session started', time: '5 mins ago' },
+    { text: 'New vote cast at KIOSK-SCI-01', time: '8 mins ago' },
+    { text: 'Voter authenticated at KIOSK-ENG-01', time: '12 mins ago' },
+  ];
+
+
   const kiosks = isUniversity ? universityKiosks : nationalKiosks;
+  const recentActivities = isUniversity ? institutionActivities : nationalActivities;
 
   const getStatusIcon = (status: string) => {
     switch (status) {

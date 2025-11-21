@@ -21,14 +21,15 @@ import {
   StopCircle,
   Loader2,
 } from 'lucide-react';
-import type { User as AuthUser, Activity } from '@/lib/mock-data';
+import type { User as AuthUser, Activity, Kiosk } from '@/lib/mock-data';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { getActivities } from '@/lib/mock-data';
+import { getActivities, getKiosks } from '@/lib/mock-data';
 
 export default function OfficerDashboardPage() {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [activities, setActivities] = useState<Activity[]>([]);
+  const [kiosks, setKiosks] = useState<Kiosk[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
@@ -41,16 +42,20 @@ export default function OfficerDashboardPage() {
         // Redirect non-officer users
         router.push('/app/dashboard');
       } else {
-        const fetchActivities = async () => {
+        const fetchData = async () => {
           setIsLoading(true);
           try {
-            const data = await getActivities(parsedUser.type);
-            setActivities(data);
+            const [activitiesData, kiosksData] = await Promise.all([
+              getActivities(parsedUser.type),
+              getKiosks(parsedUser.type),
+            ]);
+            setActivities(activitiesData);
+            setKiosks(kiosksData);
           } finally {
             setIsLoading(false);
           }
         };
-        fetchActivities();
+        fetchData();
       }
     } else {
       router.push('/');
@@ -58,21 +63,6 @@ export default function OfficerDashboardPage() {
   }, [router]);
 
   const isUniversity = user?.type === 'university';
-
-  const nationalKiosks = [
-    { id: 'PU-01-LAG', name: 'Polling Unit 01, Lagos', status: 'Active' },
-    { id: 'PU-02-ABJ', name: 'Polling Unit 02, Abuja', status: 'Active' },
-    { id: 'PU-03-KAN', name: 'Polling Unit 03, Kano', status: 'Inactive' },
-    { id: 'PU-04-PHC', name: 'Polling Unit 04, PH', status: 'Needs Attention' },
-  ];
-
-  const universityKiosks = [
-    { id: 'KIOSK-ENG-01', name: 'Faculty of Engineering Kiosk', status: 'Active' },
-    { id: 'KIOSK-SCI-01', name: 'Faculty of Science Kiosk', status: 'Active' },
-    { id: 'KIOSK-LAW-01', name: 'Faculty of Law Kiosk', status: 'Inactive' },
-  ];
-
-  const kiosks = isUniversity ? universityKiosks : nationalKiosks;
 
   const getStatusIcon = (status: string) => {
     switch (status) {
@@ -110,6 +100,11 @@ export default function OfficerDashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
+            {isLoading ? (
+               <div className="flex items-center justify-center">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              </div>
+            ) : (
             <div className="space-y-4">
               {kiosks.map((kiosk) => (
                 <div
@@ -145,6 +140,7 @@ export default function OfficerDashboardPage() {
                 </div>
               ))}
             </div>
+            )}
           </CardContent>
         </Card>
 

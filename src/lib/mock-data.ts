@@ -34,6 +34,27 @@ export interface Activity {
   type: LoginType;
 }
 
+export interface Kiosk {
+  id: string;
+  name: string;
+  status: 'Active' | 'Inactive' | 'Needs Attention';
+  type: LoginType;
+}
+
+export interface Stat {
+  title: string;
+  value: string;
+  icon: string; // Storing icon name as string
+  color: string;
+  type: LoginType;
+}
+
+export interface AdminActivity {
+  icon: string; // Storing icon name as string
+  text: string;
+  by: string;
+  type: LoginType;
+}
 
 const elections: Election[] = [
   {
@@ -177,12 +198,174 @@ const users: User[] = [
 const mockActivities: Activity[] = [
   { text: 'New vote cast at PU-01-LAG', time: '2 mins ago', type: 'national' },
   { text: 'PU-03-KAN came online', time: '15 mins ago', type: 'national' },
-  { text: 'Voter authenticated at PU-02-ABJ', time: '22 mins ago', type: 'national' },
-  { text: 'Kiosk KIOSK-ENG-01 session started', time: '5 mins ago', type: 'university' },
-  { text: 'New vote cast at KIOSK-SCI-01', time: '8 mins ago', type: 'university' },
-  { text: 'Voter authenticated at KIOSK-ENG-01', time: '12 mins ago', type: 'university' },
+  {
+    text: 'Voter authenticated at PU-02-ABJ',
+    time: '22 mins ago',
+    type: 'national',
+  },
+  {
+    text: 'Kiosk KIOSK-ENG-01 session started',
+    time: '5 mins ago',
+    type: 'university',
+  },
+  {
+    text: 'New vote cast at KIOSK-SCI-01',
+    time: '8 mins ago',
+    type: 'university',
+  },
+  {
+    text: 'Voter authenticated at KIOSK-ENG-01',
+    time: '12 mins ago',
+    type: 'university',
+  },
 ];
 
+const mockKiosks: Kiosk[] = [
+  {
+    id: 'PU-01-LAG',
+    name: 'Polling Unit 01, Lagos',
+    status: 'Active',
+    type: 'national',
+  },
+  {
+    id: 'PU-02-ABJ',
+    name: 'Polling Unit 02, Abuja',
+    status: 'Active',
+    type: 'national',
+  },
+  {
+    id: 'PU-03-KAN',
+    name: 'Polling Unit 03, Kano',
+    status: 'Inactive',
+    type: 'national',
+  },
+  {
+    id: 'PU-04-PHC',
+    name: 'Polling Unit 04, PH',
+    status: 'Needs Attention',
+    type: 'national',
+  },
+  {
+    id: 'KIOSK-ENG-01',
+    name: 'Faculty of Engineering Kiosk',
+    status: 'Active',
+    type: 'university',
+  },
+  {
+    id: 'KIOSK-SCI-01',
+    name: 'Faculty of Science Kiosk',
+    status: 'Active',
+    type: 'university',
+  },
+  {
+    id: 'KIOSK-LAW-01',
+    name: 'Faculty of Law Kiosk',
+    status: 'Inactive',
+    type: 'university',
+  },
+];
+
+const mockStats: Stat[] = [
+  // National Stats
+  {
+    title: 'Total Elections',
+    value: '12',
+    icon: 'ShieldCheck',
+    color: 'text-primary',
+    type: 'national',
+  },
+  {
+    title: 'Total Voters',
+    value: '85,302,122',
+    icon: 'Users',
+    color: 'text-green-600',
+    type: 'national',
+  },
+  {
+    title: 'Active Kiosks',
+    value: '2,104',
+    icon: 'UserCheck',
+    color: 'text-yellow-600',
+    type: 'national',
+  },
+  {
+    title: 'Total Votes Cast',
+    value: '45,102,833',
+    icon: 'Vote',
+    color: 'text-blue-600',
+    type: 'national',
+  },
+  // University Stats
+  {
+    title: 'Total Elections',
+    value: '5',
+    icon: 'ShieldCheck',
+    color: 'text-primary',
+    type: 'university',
+  },
+  {
+    title: 'Student Voters',
+    value: '8,492',
+    icon: 'Users',
+    color: 'text-green-600',
+    type: 'university',
+  },
+  {
+    title: 'Active Kiosks',
+    value: '34',
+    icon: 'UserCheck',
+    color: 'text-yellow-600',
+    type: 'university',
+  },
+  {
+    title: 'Total Votes Cast',
+    value: '4,102',
+    icon: 'Vote',
+    color: 'text-blue-600',
+    type: 'university',
+  },
+];
+
+const mockAdminActivities: AdminActivity[] = [
+  // National Activities
+  {
+    icon: 'BarChart',
+    text: '"National Presidential Election 2024" was created.',
+    by: 'by admin-nat - 2 hours ago',
+    type: 'national',
+  },
+  {
+    icon: 'Users',
+    text: 'New election officer "officer-nat-lagos" was registered.',
+    by: 'by admin-nat - 6 hours ago',
+    type: 'national',
+  },
+  {
+    icon: 'Vote',
+    text: 'Voting concluded for "Gubernatorial Election - Federal State".',
+    by: 'System - 3 days ago',
+    type: 'national',
+  },
+  // University Activities
+  {
+    icon: 'BarChart',
+    text: '"Faculty of Engineering Dean Election" was created.',
+    by: 'by admin-uni - 5 minutes ago',
+    type: 'university',
+  },
+  {
+    icon: 'Users',
+    text: 'New sub-admin "officer-uni-compsci" was added.',
+    by: 'by admin-uni - 1 day ago',
+    type: 'university',
+  },
+  {
+    icon: 'Vote',
+    text: 'Voting started for "SUG Presidential Election 2024".',
+    by: 'System - 2 days ago',
+    type: 'university',
+  },
+];
 
 // Simulate a network request
 export const getElections = (): Promise<Election[]> => {
@@ -209,6 +392,31 @@ export const getActivities = (type: LoginType): Promise<Activity[]> => {
   });
 };
 
+export const getKiosks = (type: LoginType): Promise<Kiosk[]> => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(mockKiosks.filter((k) => k.type === type));
+    }, 500);
+  });
+};
+
+export const getStats = (type: LoginType): Promise<Stat[]> => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(mockStats.filter((s) => s.type === type));
+    }, 500);
+  });
+};
+
+export const getAdminActivities = (
+  type: LoginType
+): Promise<AdminActivity[]> => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(mockAdminActivities.filter((a) => a.type === type));
+    }, 500);
+  });
+};
 
 export const authenticateUser = (
   id: string,

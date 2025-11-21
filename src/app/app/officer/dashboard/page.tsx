@@ -19,14 +19,17 @@ import {
   Play,
   Pause,
   StopCircle,
+  Loader2,
 } from 'lucide-react';
-import type { User as AuthUser } from '@/lib/mock-data';
+import type { User as AuthUser, Activity } from '@/lib/mock-data';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Badge } from '@/components/ui/badge';
+import { getActivities } from '@/lib/mock-data';
 
 export default function OfficerDashboardPage() {
   const [user, setUser] = useState<AuthUser | null>(null);
+  const [activities, setActivities] = useState<Activity[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
   useEffect(() => {
@@ -37,6 +40,17 @@ export default function OfficerDashboardPage() {
       if (!parsedUser.role.includes('officer')) {
         // Redirect non-officer users
         router.push('/app/dashboard');
+      } else {
+        const fetchActivities = async () => {
+          setIsLoading(true);
+          try {
+            const data = await getActivities(parsedUser.type);
+            setActivities(data);
+          } finally {
+            setIsLoading(false);
+          }
+        };
+        fetchActivities();
       }
     } else {
       router.push('/');
@@ -57,22 +71,8 @@ export default function OfficerDashboardPage() {
     { id: 'KIOSK-SCI-01', name: 'Faculty of Science Kiosk', status: 'Active' },
     { id: 'KIOSK-LAW-01', name: 'Faculty of Law Kiosk', status: 'Inactive' },
   ];
-  
-  const nationalActivities = [
-    { text: 'New vote cast at PU-01-LAG', time: '2 mins ago' },
-    { text: 'PU-03-KAN came online', time: '15 mins ago' },
-    { text: 'Voter authenticated at PU-02-ABJ', time: '22 mins ago' },
-  ];
-
-  const institutionActivities = [
-    { text: 'Kiosk KIOSK-ENG-01 session started', time: '5 mins ago' },
-    { text: 'New vote cast at KIOSK-SCI-01', time: '8 mins ago' },
-    { text: 'Voter authenticated at KIOSK-ENG-01', time: '12 mins ago' },
-  ];
-
 
   const kiosks = isUniversity ? universityKiosks : nationalKiosks;
-  const recentActivities = isUniversity ? institutionActivities : nationalActivities;
 
   const getStatusIcon = (status: string) => {
     switch (status) {
@@ -156,8 +156,18 @@ export default function OfficerDashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
+             {isLoading && (
+              <div className="flex items-center justify-center">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              </div>
+            )}
+            {!isLoading && activities.length === 0 && (
+                 <p className="text-center text-muted-foreground">
+                  No activities to show.
+                </p>
+            )}
             <ul className="space-y-4">
-              {recentActivities.map((activity, index) => (
+              {activities.map((activity, index) => (
                 <li key={index} className="flex items-center">
                   <Vote className="mr-3 h-5 w-5 text-gray-400" />
                   <div>

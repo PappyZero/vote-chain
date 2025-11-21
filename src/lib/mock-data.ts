@@ -28,6 +28,13 @@ export interface User {
   name: string;
 }
 
+export interface Activity {
+  text: string;
+  time: string;
+  type: LoginType;
+}
+
+
 const elections: Election[] = [
   {
     id: 'national-presidential-2024',
@@ -167,6 +174,16 @@ const users: User[] = [
   },
 ];
 
+const mockActivities: Activity[] = [
+  { text: 'New vote cast at PU-01-LAG', time: '2 mins ago', type: 'national' },
+  { text: 'PU-03-KAN came online', time: '15 mins ago', type: 'national' },
+  { text: 'Voter authenticated at PU-02-ABJ', time: '22 mins ago', type: 'national' },
+  { text: 'Kiosk KIOSK-ENG-01 session started', time: '5 mins ago', type: 'university' },
+  { text: 'New vote cast at KIOSK-SCI-01', time: '8 mins ago', type: 'university' },
+  { text: 'Voter authenticated at KIOSK-ENG-01', time: '12 mins ago', type: 'university' },
+];
+
+
 // Simulate a network request
 export const getElections = (): Promise<Election[]> => {
   return new Promise((resolve) => {
@@ -183,6 +200,15 @@ export const getCandidates = (electionId: string): Promise<Candidate[]> => {
     }, 500);
   });
 };
+
+export const getActivities = (type: LoginType): Promise<Activity[]> => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(mockActivities.filter((a) => a.type === type));
+    }, 500);
+  });
+};
+
 
 export const authenticateUser = (
   id: string,

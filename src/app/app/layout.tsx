@@ -34,6 +34,7 @@ import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import type { User as AuthUser } from '@/lib/mock-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { cn } from '@/lib/utils';
 
 const voterNavItems = [
   {
@@ -126,20 +127,28 @@ export default function AppLayout({ children }: { children: ReactNode }) {
 
   const navLinks = (
     <nav className="grid items-start gap-2 px-2 text-sm font-medium lg:px-4">
-      {navItems.map(({ href, icon: Icon, label }) => (
-        <Link
-          key={href}
-          href={href}
-          className={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all ${
-            pathname.startsWith(href)
-              ? 'bg-accent text-accent-foreground'
-              : 'text-muted-foreground hover:text-primary'
-          }`}
-        >
-          <Icon className="h-4 w-4" />
-          {label}
-        </Link>
-      ))}
+      {navItems.map(({ href, icon: Icon, label }) => {
+        const isActive = pathname.startsWith(href);
+        const activeClass =
+          user?.type === 'national'
+            ? 'bg-accent text-accent-foreground'
+            : 'bg-primary text-primary-foreground';
+        return (
+          <Link
+            key={href}
+            href={href}
+            className={cn(
+              'flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary',
+              isActive
+                ? activeClass
+                : 'text-muted-foreground'
+            )}
+          >
+            <Icon className="h-4 w-4" />
+            {label}
+          </Link>
+        );
+      })}
     </nav>
   );
 
@@ -192,20 +201,28 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                   <ShieldCheck className="h-6 w-6 text-primary" />
                   <span className="sr-only">VoteChain</span>
                 </Link>
-                {navItems.map(({ href, icon: Icon, label }) => (
-                  <Link
-                    key={href}
-                    href={href}
-                    className={`mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 ${
-                      pathname.startsWith(href)
-                        ? 'bg-muted text-primary'
-                        : 'text-muted-foreground hover:text-primary'
-                    }`}
-                  >
-                    <Icon className="h-5 w-5" />
-                    {label}
-                  </Link>
-                ))}
+                {navItems.map(({ href, icon: Icon, label }) => {
+                  const isActive = pathname.startsWith(href);
+                  const activeClass =
+                    user?.type === 'national'
+                      ? 'bg-accent text-accent-foreground'
+                      : 'bg-primary text-primary-foreground';
+                  return (
+                    <Link
+                      key={href}
+                      href={href}
+                      className={cn(
+                        'mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2',
+                        isActive
+                          ? activeClass
+                          : 'text-muted-foreground hover:text-primary'
+                      )}
+                    >
+                      <Icon className="h-5 w-5" />
+                      {label}
+                    </Link>
+                  );
+                })}
               </nav>
               <div className="mt-auto">
                 <Button

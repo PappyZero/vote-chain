@@ -11,7 +11,7 @@ export default function Page() {
     <Card>
       <CardHeader>
         <CardTitle>Users</CardTitle>
-        <CardDescription>Manage users here.</CardCardDescription>
+        <CardDescription>Manage users here.</CardDescription>
       </CardHeader>
       <CardContent>
         <p>User management interface coming soon.</p>

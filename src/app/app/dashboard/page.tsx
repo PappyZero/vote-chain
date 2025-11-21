@@ -14,27 +14,47 @@ import { Progress } from '@/components/ui/progress';
 import { Vote, Loader2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { useEffect, useState } from 'react';
-import { getElections, type Election } from '@/lib/mock-data';
+import { getElections, type Election, type User } from '@/lib/mock-data';
+import { useRouter } from 'next/navigation';
 
 export default function DashboardPage() {
   const [elections, setElections] = useState<Election[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
+  const [user, setUser] = useState<User | null>(null);
+  const router = useRouter();
 
   useEffect(() => {
-    const fetchElections = async () => {
-      setIsLoading(true);
-      try {
-        const data = await getElections();
-        setElections(data);
-      } catch (err) {
-        setError(err as Error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    fetchElections();
-  }, []);
+    const storedUser = sessionStorage.getItem('votechain-user');
+    if (storedUser) {
+      const parsedUser: User = JSON.parse(storedUser);
+      setUser(parsedUser);
+
+      const fetchElections = async () => {
+        setIsLoading(true);
+        try {
+          const data = await getElections();
+          const filteredElections = data.filter((e) => {
+            if (parsedUser.type === 'university') {
+              return e.electionType === 'UniVote';
+            }
+            if (parsedUser.type === 'national') {
+              return e.electionType === 'Vote-E-9ja';
+            }
+            return false;
+          });
+          setElections(filteredElections);
+        } catch (err) {
+          setError(err as Error);
+        } finally {
+          setIsLoading(false);
+        }
+      };
+      fetchElections();
+    } else {
+      router.push('/');
+    }
+  }, [router]);
 
   return (
     <>
@@ -44,20 +64,24 @@ export default function DashboardPage() {
         </h1>
       </div>
       <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
-        <Card className="shadow-lg xl:col-span-2">
-          <CardHeader>
-            <CardTitle className="font-headline">
-              Presidential Election Results
-            </CardTitle>
-            <CardDescription>
-              Real-time tally from the blockchain. Updates automatically.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ElectionCharts />
-          </CardContent>
-        </Card>
-        <Card className="shadow-lg">
+        {user?.type === 'national' && (
+          <Card className="shadow-lg xl:col-span-2">
+            <CardHeader>
+              <CardTitle className="font-headline">
+                Presidential Election Results
+              </CardTitle>
+              <CardDescription>
+                Real-time tally from the blockchain. Updates automatically.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ElectionCharts />
+            </CardContent>
+          </Card>
+        )}
+        <Card
+          className={`shadow-lg ${user?.type === 'university' ? 'xl:col-span-3' : ''}`}
+        >
           <CardHeader>
             <CardTitle className="font-headline">Ongoing Elections</CardTitle>
             <CardDescription>
@@ -75,6 +99,12 @@ export default function DashboardPage() {
                 Error loading elections: {error.message}
               </p>
             )}
+            {!isLoading &&
+              elections.filter((e) => e.status === 'Ongoing').length === 0 && (
+                <p className="text-center text-muted-foreground">
+                  No ongoing elections available for you at this time.
+                </p>
+              )}
             {elections &&
               elections
                 .filter((e) => e.status === 'Ongoing')

@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -11,22 +12,21 @@ import { Skeleton } from '../ui/skeleton';
 import type { LoginType } from '@/lib/mock-data';
 
 const nationalChartData = [
-  { party: 'PDC', votes: 0, fill: 'var(--color-pdc)' },
-  { party: 'NFP', votes: 0, fill: 'var(--color-nfp)' },
-  { party: 'ADP', votes: 0, fill: 'var(--color-adp)' },
-  { party: 'LPP', votes: 0, fill: 'var(--color-lpp)' },
-  { party: 'UDP', votes: 0, fill: 'var(--color-udp)' },
+  { party: 'APC', votes: 0, fill: 'var(--color-apc)' },
+  { party: 'PDP', votes: 0, fill: 'var(--color-pdp)' },
+  { party: 'LP', votes: 0, fill: 'var(--color-lp)' },
+  { party: 'NNPP', votes: 0, fill: 'var(--color-nnpp)' },
 ];
 
 const universityChartData = [
-  { party: 'InnovateU', votes: 0, fill: 'var(--color-innovateu)' },
-  { party: 'StudentFirst', votes: 0, fill: 'var(--color-studentfirst)' },
+  { party: 'Pacesetters', votes: 0, fill: 'var(--color-pacesetters)' },
+  { party: 'Vanguard', votes: 0, fill: 'var(--color-vanguard)' },
   {
-    party: 'Progressive Alliance',
+    party: 'Reformers',
     votes: 0,
-    fill: 'var(--color-progressive)',
+    fill: 'var(--color-reformers)',
   },
-  { party: 'United Scholars', votes: 0, fill: 'var(--color-scholars)' },
+  { party: 'Unify', votes: 0, fill: 'var(--color-unify)' },
 ];
 
 const chartConfig = {
@@ -34,19 +34,18 @@ const chartConfig = {
     label: 'Votes',
   },
   // National
-  pdc: { label: 'PDC', color: 'hsl(var(--chart-1))' },
-  nfp: { label: 'NFP', color: 'hsl(var(--chart-2))' },
-  adp: { label: 'ADP', color: 'hsl(var(--chart-3))' },
-  lpp: { label: 'LPP', color: 'hsl(var(--chart-4))' },
-  udp: { label: 'UDP', color: 'hsl(var(--chart-5))' },
+  apc: { label: 'APC', color: 'hsl(var(--chart-1))' },
+  pdp: { label: 'PDP', color: 'hsl(var(--chart-2))' },
+  lp: { label: 'LP', color: 'hsl(var(--chart-3))' },
+  nnpp: { label: 'NNPP', color: 'hsl(var(--chart-4))' },
   // University
-  innovateu: { label: 'InnovateU', color: 'hsl(var(--chart-1))' },
-  studentfirst: { label: 'StudentFirst', color: 'hsl(var(--chart-2))' },
-  progressive: {
-    label: 'Progressive Alliance',
+  pacesetters: { label: 'Team Pacesetters', color: 'hsl(var(--chart-1))' },
+  vanguard: { label: 'Team Vanguard', color: 'hsl(var(--chart-2))' },
+  reformers: {
+    label: 'Team Reformers',
     color: 'hsl(var(--chart-3))',
   },
-  scholars: { label: 'United Scholars', color: 'hsl(var(--chart-4))' },
+  unify: { label: 'Team Unify', color: 'hsl(var(--chart-4))' },
 };
 
 interface ElectionChartsProps {
@@ -90,9 +89,23 @@ export function ElectionCharts({ electionType }: ElectionChartsProps) {
 
   // This effect updates the chart data when the electionType prop changes.
   useEffect(() => {
-    setChartData(
-      electionType === 'university' ? universityChartData : nationalChartData
-    );
+    setIsLoading(true);
+    const newInitialData = electionType === 'university' ? universityChartData : nationalChartData;
+    setChartData(newInitialData.map(d => ({...d, votes: 0})));
+     const timer = setTimeout(() => {
+      setChartData((currentData) =>
+        currentData.map((item) => ({
+          ...item,
+          votes: Math.floor(Math.random() * 2000) + 500,
+        }))
+      );
+      setIsLoading(false);
+    }, 500);
+
+     return () => {
+      clearTimeout(timer);
+    };
+
   }, [electionType]);
 
   if (isLoading) {

@@ -131,7 +131,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         const isActive = pathname.startsWith(href);
         const activeClass =
           user?.type === 'national'
-            ? 'bg-accent text-accent-foreground'
+            ? 'bg-accent-light text-accent-foreground'
             : 'bg-primary text-primary-foreground';
         return (
           <Link
@@ -205,7 +205,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                   const isActive = pathname.startsWith(href);
                   const activeClass =
                     user?.type === 'national'
-                      ? 'bg-accent text-accent-foreground'
+                      ? 'bg-accent-light text-accent-foreground'
                       : 'bg-primary text-primary-foreground';
                   return (
                     <Link

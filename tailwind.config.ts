@@ -41,6 +41,7 @@ export default {
         },
         accent: {
           DEFAULT: 'hsl(var(--accent))',
+          light: 'hsl(var(--accent-light))',
           foreground: 'hsl(var(--accent-foreground))',
           'foreground-hover': 'hsl(var(--accent-foreground-hover))',
         },

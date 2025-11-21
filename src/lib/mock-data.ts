@@ -23,7 +23,7 @@ export type LoginType = 'national' | 'university';
 export interface User {
   id: string; // PVC for national, StudentID for university
   otp: string; // Simulated OTP/password
-  role: UserRole;
+  role: UserRole[];
   type: LoginType;
   name: string;
 }
@@ -125,21 +125,21 @@ const users: User[] = [
   {
     id: '123456789',
     otp: '1234',
-    role: 'voter',
+    role: ['voter'],
     type: 'national',
     name: 'National Voter',
   },
   {
     id: 'admin-nat',
     otp: 'admin',
-    role: 'admin',
+    role: ['admin'],
     type: 'national',
     name: 'National Admin',
   },
   {
     id: 'officer-nat',
     otp: 'officer',
-    role: 'officer',
+    role: ['officer'],
     type: 'national',
     name: 'National Officer',
   },
@@ -147,21 +147,21 @@ const users: User[] = [
   {
     id: 'FUT/24/12345',
     otp: '5678',
-    role: 'voter',
+    role: ['voter'],
     type: 'university',
     name: 'University Student',
   },
   {
     id: 'admin-uni',
     otp: 'admin',
-    role: 'admin',
+    role: ['admin'],
     type: 'university',
     name: 'University Admin',
   },
   {
     id: 'officer-uni',
     otp: 'officer',
-    role: 'officer',
+    role: ['officer'],
     type: 'university',
     name: 'University Officer',
   },

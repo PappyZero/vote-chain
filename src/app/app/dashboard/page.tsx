@@ -117,7 +117,7 @@ export default function DashboardPage() {
                       <p className="text-sm font-medium leading-none">
                         {election.name}
                       </p>
-                      <p className="text-sm text-muted-foreground">
+                      <div className="text-sm text-muted-foreground">
                         <Badge
                           variant="outline"
                           className={
@@ -128,7 +128,7 @@ export default function DashboardPage() {
                         >
                           {election.electionType}
                         </Badge>
-                      </p>
+                      </div>
                       <Progress value={election.turnout} className="mt-2 h-2" />
                       <p className="pt-1 text-xs text-muted-foreground">
                         {election.turnout}% Voter Turnout

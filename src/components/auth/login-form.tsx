@@ -70,7 +70,7 @@ export function LoginForm() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="pvc">PVC Number</Label>
-            <Input id="pvc" placeholder="Enter your PVC Number" required />
+            <Input id="pvc" placeholder="Enter your PVC Number" />
           </div>
           <div className="space-y-2">
             <Label htmlFor="otp-national">One-Time Password (OTP)</Label>
@@ -78,7 +78,6 @@ export function LoginForm() {
               id="otp-national"
               type="text"
               placeholder="Enter your OTP"
-              required
             />
           </div>
           <Button
@@ -102,7 +101,6 @@ export function LoginForm() {
             <Input
               id="student-id"
               placeholder="Enter your Student ID"
-              required
             />
           </div>
           <div className="space-y-2">
@@ -111,7 +109,6 @@ export function LoginForm() {
               id="otp-uni"
               type="text"
               placeholder="Enter your OTP"
-              required
             />
           </div>
           <Button

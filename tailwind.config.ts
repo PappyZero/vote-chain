@@ -1,5 +1,7 @@
 import type {Config} from 'tailwindcss';
 
+const plugin = require('tailwindcss/plugin');
+
 export default {
   darkMode: ['class'],
   content: [
@@ -11,7 +13,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        headline: ['Space Grotesk', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
@@ -95,5 +97,32 @@ export default {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [
+    require('tailwindcss-animate'),
+    plugin(function ({ addUtilities, theme }: {addUtilities: any, theme: any}) {
+      const newUtilities = {
+        '.pattern-dots': {
+          'background-image':
+            'radial-gradient(currentColor 1px, transparent 1px)',
+          'background-size': 'calc(10 * 1px) calc(10 * 1px)',
+        },
+      };
+      const colors = theme('colors');
+      for (const color in colors) {
+        if (typeof colors[color] === 'object') {
+          for (const shade in colors[color]) {
+            newUtilities[`.pattern-${color}-${shade}`] = {
+              'background-color': colors[color][shade],
+            };
+          }
+        } else {
+          newUtilities[`.pattern-${color}`] = {
+            'background-color': colors[color],
+          };
+        }
+      }
+
+      addUtilities(newUtilities, ['responsive', 'hover']);
+    }),
+  ],
 } satisfies Config;

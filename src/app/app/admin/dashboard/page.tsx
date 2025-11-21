@@ -27,6 +27,7 @@ import type {
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { getStats, getAdminActivities } from '@/lib/mock-data';
+import { ElectionCharts } from '@/components/dashboard/election-charts';
 
 const iconMap: { [key: string]: React.ElementType } = {
   Users,
@@ -76,6 +77,10 @@ export default function AdminDashboardPage() {
   }, [router]);
 
   const isAdminForInstitution = user?.type === 'university';
+  const electionResultsTitle =
+    user?.type === 'national'
+      ? 'Live Presidential Election Results'
+      : 'Live Student Union Election Results';
 
   return (
     <div className="flex w-full flex-col">
@@ -88,6 +93,18 @@ export default function AdminDashboardPage() {
           Create Election
         </Button>
       </div>
+
+      <Card className="mt-4 shadow-lg">
+        <CardHeader>
+          <CardTitle className="font-headline">{electionResultsTitle}</CardTitle>
+          <CardDescription>
+            Real-time tally from the blockchain. Updates automatically.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ElectionCharts electionType={user?.type || 'national'} />
+        </CardContent>
+      </Card>
 
       {isLoading ? (
         <div className="mt-4 grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">

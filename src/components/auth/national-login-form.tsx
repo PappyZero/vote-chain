@@ -25,8 +25,12 @@ export function NationalLoginForm() {
       const user = await authenticateUser(pvc, otp, 'national');
 
       if (user) {
-        // In a real app, you'd manage session state here
-        router.push('/app/dashboard');
+        sessionStorage.setItem('votechain-user', JSON.stringify(user));
+        if (user.role.includes('admin')) {
+          router.push('/app/admin/dashboard');
+        } else {
+          router.push('/app/dashboard');
+        }
       } else {
         toast({
           variant: 'destructive',

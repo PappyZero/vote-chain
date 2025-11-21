@@ -20,10 +20,15 @@ import {
   Menu,
   ShieldCheck,
   User,
+  Users,
+  Settings,
+  History,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { useEffect, useState } from 'react';
+import type { User as AuthUser } from '@/lib/mock-data';
 
-const navItems = [
+const voterNavItems = [
   {
     href: '/app/dashboard',
     icon: LayoutDashboard,
@@ -36,12 +41,57 @@ const navItems = [
   },
 ];
 
+const adminNavItems = [
+  {
+    href: '/app/admin/dashboard',
+    icon: LayoutDashboard,
+    label: 'Overview',
+  },
+  {
+    href: '/app/admin/elections',
+    icon: ShieldCheck,
+    label: 'Election Management',
+  },
+  {
+    href: '/app/admin/users',
+    icon: Users,
+    label: 'User Management',
+  },
+  {
+    href: '/app/admin/audit-log',
+    icon: History,
+    label: 'Audit Log',
+  },
+  {
+    href: '/app/admin/settings',
+    icon: Settings,
+    label: 'Settings',
+  },
+];
+
 export default function AppLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [navItems, setNavItems] = useState(voterNavItems);
+
+  useEffect(() => {
+    const storedUser = sessionStorage.getItem('votechain-user');
+    if (storedUser) {
+      const parsedUser: AuthUser = JSON.parse(storedUser);
+      setUser(parsedUser);
+      if (parsedUser.role.includes('admin')) {
+        setNavItems(adminNavItems);
+      } else {
+        setNavItems(voterNavItems);
+      }
+    } else {
+      router.push('/');
+    }
+  }, [router]);
 
   const handleLogout = async () => {
-    // In a real app, you'd clear the session/token here
+    sessionStorage.removeItem('votechain-user');
     router.push('/');
   };
 
@@ -52,7 +102,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           key={href}
           href={href}
           className={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all ${
-            pathname === href
+            pathname.startsWith(href)
               ? 'bg-accent text-accent-foreground'
               : 'text-muted-foreground hover:text-primary'
           }`}
@@ -117,7 +167,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                     key={href}
                     href={href}
                     className={`mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 ${
-                      pathname === href
+                      pathname.startsWith(href)
                         ? 'bg-muted text-primary'
                         : 'text-muted-foreground hover:text-primary'
                     }`}
@@ -160,7 +210,9 @@ export default function AppLayout({ children }: { children: ReactNode }) {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>My Account</DropdownMenuLabel>
+              <DropdownMenuLabel>
+                {user?.name} ({user?.role})
+              </DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem>Settings</DropdownMenuItem>
               <DropdownMenuItem>Support</DropdownMenuItem>

@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -135,7 +136,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           : 'bg-primary text-primary-foreground';
         
         const hoverClass = isNational
-          ? 'hover:bg-accent hover:text-accent-foreground'
+          ? 'hover:text-accent'
           : 'hover:text-primary';
 
         return (
@@ -213,7 +214,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                     ? 'bg-accent-light text-accent-foreground'
                     : 'bg-primary text-primary-foreground';
                   const hoverClass = isNational
-                    ? 'hover:bg-accent hover:text-accent-foreground'
+                    ? 'hover:text-accent'
                     : 'hover:text-primary';
                   return (
                     <Link

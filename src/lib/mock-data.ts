@@ -463,6 +463,14 @@ export const getAdminActivities = (
   });
 };
 
+export const getUsers = (type: LoginType): Promise<User[]> => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(users.filter((u) => u.type === type));
+    }, 500);
+  });
+};
+
 export const authenticateUser = (
   id: string,
   otp: string,

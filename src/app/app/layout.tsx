@@ -20,6 +20,7 @@ import {
   Menu,
   ShieldCheck,
   User,
+  Loader2,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect } from 'react';
@@ -65,7 +66,12 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   }, [firestore, user]);
 
   const handleLogout = async () => {
+    if (!auth) return;
     await signOut(auth);
+    // Clear the seeding flag on logout
+    if (user) {
+      sessionStorage.removeItem(`hasSeeded_${user.uid}`);
+    }
     router.push('/');
   };
 

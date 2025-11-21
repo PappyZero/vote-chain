@@ -11,7 +11,7 @@ import { LoginForm } from '@/components/auth/login-form';
 export default function LoginPage() {
   return (
     <div className="dark:bg-background">
-      <main className="flex min-h-screen flex-col items-center justify-center bg-muted/40 p-4">
+      <main className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
         <div className="flex flex-col items-center space-y-4 text-center">
           <div className="flex items-center space-x-3">
             <ShieldCheck className="h-12 w-12 text-primary" />

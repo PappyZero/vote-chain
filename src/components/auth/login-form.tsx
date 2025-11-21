@@ -11,28 +11,42 @@ import {
   TabsTrigger,
 } from '@/components/ui/tabs';
 import { ArrowRight, Loader2 } from 'lucide-react';
-import { useState } from 'react';
-import { useAuth } from '@/firebase';
+import { useState, useEffect } from 'react';
+import { useAuth, useUser } from '@/firebase';
 import { signInAnonymously } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 
 export function LoginForm() {
   const router = useRouter();
   const auth = useAuth();
+  const { user, isUserLoading } = useUser();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
+  const [isRedirecting, setIsRedirecting] = useState(false);
+
+  useEffect(() => {
+    // If user is logged in, redirect to dashboard
+    if (!isUserLoading && user) {
+      setIsRedirecting(true);
+      router.push('/app/dashboard');
+    }
+  }, [user, isUserLoading, router]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!auth) {
+      toast({
+        variant: 'destructive',
+        title: 'Authentication Failed',
+        description: 'Firebase auth service is not available.',
+      });
+      return;
+    }
     setIsLoading(true);
 
     try {
       await signInAnonymously(auth);
-      // The onAuthStateChanged listener in the provider will handle the redirect.
-      // For this demo, we'll redirect manually after a short delay to simulate.
-      setTimeout(() => {
-        router.push('/app/dashboard');
-      }, 1000);
+      // The useEffect above will handle the redirect once the user state is updated.
     } catch (error) {
       console.error('Anonymous sign-in failed:', error);
       toast({
@@ -43,6 +57,8 @@ export function LoginForm() {
       setIsLoading(false);
     }
   };
+  
+  const isProcessing = isLoading || isRedirecting;
 
   return (
     <Tabs defaultValue="national" className="w-full">
@@ -67,15 +83,15 @@ export function LoginForm() {
           </div>
           <Button
             type="submit"
-            disabled={isLoading}
+            disabled={isProcessing}
             className="w-full bg-primary hover:bg-primary/90"
           >
-            {isLoading ? (
+            {isProcessing ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             ) : (
               'Login to National Election'
             )}
-            {!isLoading && <ArrowRight className="ml-2 h-4 w-4" />}
+            {!isProcessing && <ArrowRight className="ml-2 h-4 w-4" />}
           </Button>
         </form>
       </TabsContent>
@@ -100,15 +116,15 @@ export function LoginForm() {
           </div>
           <Button
             type="submit"
-            disabled={isLoading}
+            disabled={isProcessing}
             className="w-full bg-primary hover:bg-primary/90"
           >
-            {isLoading ? (
+            {isProcessing ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             ) : (
               'Login to University Election'
             )}
-            {!isLoading && <ArrowRight className="ml-2 h-4 w-4" />}
+            {!isProcessing && <ArrowRight className="ml-2 h-4 w-4" />}
           </Button>
         </form>
       </TabsContent>

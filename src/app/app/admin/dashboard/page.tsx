@@ -95,12 +95,7 @@ export default function AdminDashboardPage() {
           {isAdminForInstitution ? 'Institution' : 'National'} Admin Dashboard
         </h1>
         <Link href="/app/admin/elections/create">
-          <Button
-            className={cn({
-              'bg-green-600 hover:bg-green-700 dark:bg-green-700 dark:hover:bg-green-800':
-                !isAdminForInstitution,
-            })}
-          >
+           <Button variant={user?.type === 'national' ? 'brand' : 'default'}>
             <PlusCircle className="mr-2 h-4 w-4" />
             Create Election
           </Button>

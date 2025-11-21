@@ -278,9 +278,7 @@ export default function CreateElectionPage() {
             
             <Button
               type="submit"
-              className={cn({
-                'bg-green-600 hover:bg-green-700': user?.type === 'national',
-              })}
+              variant={user?.type === 'national' ? 'brand' : 'default'}
             >
               Submit Election for Approval
             </Button>

@@ -34,17 +34,8 @@ export default function DashboardPage() {
       const fetchElections = async () => {
         setIsLoading(true);
         try {
-          const data = await getElections();
-          const filteredElections = data.filter((e) => {
-            if (parsedUser.type === 'university') {
-              return e.electionType === 'UniVote';
-            }
-            if (parsedUser.type === 'national') {
-              return e.electionType === 'Vote-E-9ja';
-            }
-            return false;
-          });
-          setElections(filteredElections);
+          const data = await getElections(parsedUser.type);
+          setElections(data);
         } catch (err) {
           setError(err as Error);
         } finally {
@@ -121,11 +112,15 @@ export default function DashboardPage() {
                       </p>
                       <div className="text-sm text-muted-foreground">
                         <Badge
-                          variant="outline"
+                          variant={
+                            user?.type === 'national'
+                              ? 'destructive'
+                              : 'default'
+                          }
                           className={
-                            election.electionType === 'UniVote'
-                              ? 'border-primary text-primary'
-                              : 'border-accent text-accent-foreground'
+                            user?.type === 'national'
+                              ? 'border-green-600 bg-green-100 text-green-700'
+                              : 'border-blue-600 bg-blue-100 text-blue-700'
                           }
                         >
                           {election.electionType}
@@ -136,7 +131,7 @@ export default function DashboardPage() {
                         {election.turnout}% Voter Turnout
                       </p>
                     </div>
-                    <Button variant="outline">
+                    <Button variant={user?.type === 'national' ? 'brand' : 'default'}>
                       <Vote className="mr-2 h-4 w-4" />
                       Vote Now
                     </Button>

@@ -78,7 +78,7 @@ export default function ElectionManagementPage() {
   const getStatusBadge = (status: Election['status']) => {
     switch (status) {
       case 'Ongoing':
-        return <Badge variant="default">Ongoing</Badge>;
+        return <Badge className="bg-blue-600">Ongoing</Badge>;
       case 'Concluded':
         return <Badge variant="secondary">Concluded</Badge>;
       case 'Pending Approval':
@@ -122,6 +122,7 @@ export default function ElectionManagementPage() {
                       <Button
                         size="sm"
                         onClick={() => handleApprove(election.id)}
+                        variant={user?.type === 'national' ? 'brand' : 'default'}
                       >
                         Approve
                       </Button>

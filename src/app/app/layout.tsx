@@ -28,6 +28,7 @@ import {
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import type { User as AuthUser } from '@/lib/mock-data';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const voterNavItems = [
   {
@@ -93,6 +94,8 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [navItems, setNavItems] = useState(voterNavItems);
+
+  const userAvatar = PlaceHolderImages.find((img) => img.id === 'user-avatar');
 
   useEffect(() => {
     const storedUser = sessionStorage.getItem('votechain-user');
@@ -219,10 +222,12 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 className="rounded-full"
               >
                 <Avatar>
-                  <AvatarImage
-                    src="https://picsum.photos/seed/voter/40/40"
-                    data-ai-hint="person face"
-                  />
+                  {userAvatar && (
+                    <AvatarImage
+                      src={userAvatar.imageUrl}
+                      data-ai-hint={userAvatar.imageHint}
+                    />
+                  )}
                   <AvatarFallback>
                     <User />
                   </AvatarFallback>

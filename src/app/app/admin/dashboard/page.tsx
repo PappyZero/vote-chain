@@ -55,8 +55,11 @@ export default function AdminDashboardPage() {
     if (storedUser) {
       const parsedUser: AuthUser = JSON.parse(storedUser);
       setUser(parsedUser);
-      if (!parsedUser.role.includes('admin')) {
-        // Redirect non-admin users
+      if (
+        !parsedUser.role.includes('admin') &&
+        !parsedUser.role.includes('sub-admin')
+      ) {
+        // Redirect non-admin/sub-admin users
         router.push('/app/dashboard');
       } else {
         const fetchData = async () => {

@@ -23,6 +23,7 @@ import {
   Users,
   Settings,
   History,
+  Monitor,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
@@ -69,6 +70,24 @@ const adminNavItems = [
   },
 ];
 
+const officerNavItems = [
+  {
+    href: '/app/officer/dashboard',
+    icon: LayoutDashboard,
+    label: 'Kiosk Dashboard',
+  },
+  {
+    href: '/app/document-verification',
+    icon: FileScan,
+    label: 'Document Verification',
+  },
+  {
+    href: '/app/officer/settings',
+    icon: Settings,
+    label: 'Settings',
+  },
+];
+
 export default function AppLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -82,6 +101,8 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       setUser(parsedUser);
       if (parsedUser.role.includes('admin')) {
         setNavItems(adminNavItems);
+      } else if (parsedUser.role.includes('officer')) {
+        setNavItems(officerNavItems);
       } else {
         setNavItems(voterNavItems);
       }

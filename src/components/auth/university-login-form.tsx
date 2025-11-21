@@ -27,6 +27,8 @@ export function UniversityLoginForm() {
         sessionStorage.setItem('votechain-user', JSON.stringify(user));
         if (user.role.includes('admin')) {
           router.push('/app/admin/dashboard');
+        } else if (user.role.includes('officer')) {
+          router.push('/app/officer/dashboard');
         } else {
           router.push('/app/dashboard');
         }

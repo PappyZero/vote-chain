@@ -30,12 +30,10 @@ export default function DocumentVerificationPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Alert className="mb-4 border-accent bg-accent/20">
-                <Info className="h-4 w-4 text-accent-foreground" />
-                <AlertTitle className="text-accent-foreground">
-                  How it works
-                </AlertTitle>
-                <AlertDescription className="text-accent-foreground/80">
+              <Alert className="mb-4 text-left">
+                <Info className="h-4 w-4" />
+                <AlertTitle>How it works</AlertTitle>
+                <AlertDescription>
                   The AI analyzes the document content and compares it against
                   the provided metadata to detect discrepancies, anomalies, or
                   signs of tampering.

@@ -28,7 +28,7 @@ export default function PortalPage() {
 
         <div className="mt-12 grid gap-8 md:grid-cols-2">
           <Card className="group relative w-full max-w-sm overflow-hidden text-left shadow-lg transition-transform duration-300 hover:-translate-y-2">
-            <CardHeader>
+            <CardHeader className="relative z-10">
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100">
                 <GraduationCap className="h-6 w-6 text-blue-600" />
               </div>
@@ -36,7 +36,7 @@ export default function PortalPage() {
                 UniVote Institution
               </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="relative z-10">
               <CardDescription>
                 For Universities, Faculties, and Student Unions. Login with
                 Student ID.
@@ -48,12 +48,12 @@ export default function PortalPage() {
                 Enter Portal <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </CardContent>
-            <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-blue-50/50 transition-transform duration-500 group-hover:scale-[8]"></div>
-            <GraduationCap className="absolute -right-4 -top-4 h-24 w-24 text-blue-100/50 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
+            <div className="absolute -right-12 -top-12 z-0 h-40 w-40 rounded-full bg-blue-50/50 transition-transform duration-500 group-hover:scale-[8]"></div>
+            <GraduationCap className="absolute -right-4 -top-4 z-0 h-24 w-24 text-blue-100/50 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
           </Card>
 
           <Card className="group relative w-full max-w-sm overflow-hidden text-left shadow-lg transition-transform duration-300 hover:-translate-y-2">
-            <CardHeader>
+            <CardHeader className="relative z-10">
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-green-100">
                 <Shield className="h-6 w-6 text-green-600" />
               </div>
@@ -61,7 +61,7 @@ export default function PortalPage() {
                 Vote-E-9ja National
               </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="relative z-10">
               <CardDescription>
                 For National, State, and Local Government Elections. Login with
                 PVC.
@@ -73,8 +73,8 @@ export default function PortalPage() {
                 Enter Portal <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </CardContent>
-            <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-green-50/50 transition-transform duration-500 group-hover:scale-[8]"></div>
-            <Shield className="absolute -right-4 -top-4 h-24 w-24 text-green-100/50 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
+            <div className="absolute -right-12 -top-12 z-0 h-40 w-40 rounded-full bg-green-50/50 transition-transform duration-500 group-hover:scale-[8]"></div>
+            <Shield className="absolute -right-4 -top-4 z-0 h-24 w-24 text-green-100/50 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
           </Card>
         </div>
       </main>

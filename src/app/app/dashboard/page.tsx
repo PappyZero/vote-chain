@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Card,
   CardContent,
@@ -9,34 +11,31 @@ import {
 import { Button } from '@/components/ui/button';
 import { ElectionCharts } from '@/components/dashboard/election-charts';
 import { Progress } from '@/components/ui/progress';
-import { Vote } from 'lucide-react';
+import { Vote, Loader2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
 
-const elections = [
-  {
-    id: 1,
-    title: 'National Presidential Election 2024',
-    type: 'Vote-E-9ja',
-    status: 'Ongoing',
-    turnout: 65,
-  },
-  {
-    id: 2,
-    title: 'University Student Union President',
-    type: 'UniVote',
-    status: 'Ongoing',
-    turnout: 82,
-  },
-  {
-    id: 3,
-    title: 'Gubernatorial Election - Federal State',
-    type: 'Vote-E-9ja',
-    status: 'Concluded',
-    turnout: 55,
-  },
-];
+interface Election {
+  id: string;
+  name: string;
+  electionType: string;
+  status: string;
+  turnout: number;
+}
 
 export default function DashboardPage() {
+  const firestore = useFirestore();
+  const electionsQuery = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'elections') : null),
+    [firestore]
+  );
+  const {
+    data: elections,
+    isLoading,
+    error,
+  } = useCollection<Election>(electionsQuery);
+
   return (
     <>
       <div className="flex items-center">
@@ -66,40 +65,51 @@ export default function DashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-6">
-            {elections
-              .filter((e) => e.status === 'Ongoing')
-              .map((election) => (
-                <div
-                  key={election.id}
-                  className="flex items-center justify-between space-x-4"
-                >
-                  <div className="flex-1 space-y-1">
-                    <p className="text-sm font-medium leading-none">
-                      {election.title}
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                      <Badge
-                        variant="outline"
-                        className={
-                          election.type === 'UniVote'
-                            ? 'border-primary text-primary'
-                            : 'border-accent text-accent-foreground'
-                        }
-                      >
-                        {election.type}
-                      </Badge>
-                    </p>
-                    <Progress value={election.turnout} className="mt-2 h-2" />
-                    <p className="pt-1 text-xs text-muted-foreground">
-                      {election.turnout}% Voter Turnout
-                    </p>
+            {isLoading && (
+              <div className="flex items-center justify-center">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              </div>
+            )}
+            {error && (
+              <p className="text-destructive">
+                Error loading elections: {error.message}
+              </p>
+            )}
+            {elections &&
+              elections
+                .filter((e) => e.status === 'Ongoing')
+                .map((election) => (
+                  <div
+                    key={election.id}
+                    className="flex items-center justify-between space-x-4"
+                  >
+                    <div className="flex-1 space-y-1">
+                      <p className="text-sm font-medium leading-none">
+                        {election.name}
+                      </p>
+                      <p className="text-sm text-muted-foreground">
+                        <Badge
+                          variant="outline"
+                          className={
+                            election.electionType === 'UniVote'
+                              ? 'border-primary text-primary'
+                              : 'border-accent text-accent-foreground'
+                          }
+                        >
+                          {election.electionType}
+                        </Badge>
+                      </p>
+                      <Progress value={election.turnout} className="mt-2 h-2" />
+                      <p className="pt-1 text-xs text-muted-foreground">
+                        {election.turnout}% Voter Turnout
+                      </p>
+                    </div>
+                    <Button variant="outline">
+                      <Vote className="mr-2 h-4 w-4" />
+                      Vote Now
+                    </Button>
                   </div>
-                  <Button variant="outline">
-                    <Vote className="mr-2 h-4 w-4" />
-                    Vote Now
-                  </Button>
-                </div>
-              ))}
+                ))}
           </CardContent>
           <CardFooter>
             <p className="text-xs text-muted-foreground">

@@ -22,6 +22,9 @@ import {
   User,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { useEffect } from 'react';
+import { useFirestore } from '@/firebase';
+import { seedDatabase } from '@/lib/seed-db';
 
 const navItems = [
   {
@@ -39,6 +42,14 @@ const navItems = [
 export default function AppLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const firestore = useFirestore();
+
+  useEffect(() => {
+    if (firestore) {
+      seedDatabase(firestore);
+    }
+  }, [firestore]);
+
 
   const handleLogout = () => {
     router.push('/');
